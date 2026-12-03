@@ -1,4 +1,4 @@
-# AaplaSwad — daily sales and business analytics
+# n8n-sales-rag — daily sales & metrics-RAG analytics (AaplaSwad)
 
 A working implementation of **AI_project.pdf**, retrieved from the supplied Google Drive viewer on 3 December 2026. The user confirmed that this sales-analytics proposal is the intended specification. It describes a nightly n8n workflow, not a document-chat application. This project implements that workflow and retrieves historical business metrics to ground optional AI analysis.
 
