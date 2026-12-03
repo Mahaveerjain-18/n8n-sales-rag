@@ -1,0 +1,36 @@
+services:
+  analytics:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_PATH: /data/aaplaswad.sqlite3
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - analytics_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+  n8n:
+    image: ${N8N_IMAGE:-docker.n8n.io/n8nio/n8n:stable}
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      GENERIC_TIMEZONE: Asia/Kolkata
+      TZ: Asia/Kolkata
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      N8N_SECURE_COOKIE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n:/workflows:ro
+    depends_on:
+      analytics:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  analytics_data:
+  n8n_data:

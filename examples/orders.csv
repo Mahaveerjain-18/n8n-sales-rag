@@ -1,0 +1,4 @@
+order_id,customer_id,order_date,status,item_id,product_id,product_name,quantity,unit_price,currency
+csv-001,C001,2026-12-02,completed,line-1,vada-pav,Vada Pav,4,30.00,INR
+csv-001,C001,2026-12-02,completed,line-2,chai,Chai,2,20.00,INR
+csv-002,C002,2026-12-02,cancelled,line-1,misal-pav,Misal Pav,1,100.00,INR

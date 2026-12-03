@@ -1,0 +1,233 @@
+{
+  "alerts": [
+    {
+      "basis": "previous_day",
+      "code": "sales_drop",
+      "evidence": [
+        "2026-12-02",
+        "2026-12-01"
+      ],
+      "message": "Revenue fell 54.29% versus 2026-12-01."
+    },
+    {
+      "basis": "previous_week",
+      "code": "sales_drop",
+      "evidence": [
+        "2026-12-02",
+        "2026-11-25"
+      ],
+      "message": "Revenue fell 46.67% versus 2026-11-25."
+    },
+    {
+      "basis": "today",
+      "code": "high_cancellations",
+      "evidence": [
+        "2026-12-02"
+      ],
+      "message": "Cancellation rate is 25.00%."
+    },
+    {
+      "basis": "previous_day",
+      "code": "cancellation_increase",
+      "evidence": [
+        "2026-12-02",
+        "2026-12-01"
+      ],
+      "message": "Cancellation rate rose 25.00 percentage points."
+    }
+  ],
+  "analysis": {
+    "actions": [
+      "Investigate the cause of the 25% cancellation rate for 2026-12-02.",
+      "Consider an owner-approved promotional offer for repeat customers to encourage higher order completion rates."
+    ],
+    "limitations": [
+      "Causes for revenue decline and increased cancellations are unknown.",
+      "No data available regarding specific operational issues or stock levels for 2026-12-02."
+    ],
+    "mode": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "source_ids": [
+      "daily:2026-12-02",
+      "daily:2026-12-01",
+      "daily:2026-11-25",
+      "daily:2026-11-20"
+    ],
+    "summary": "On 2026-12-02, AaplaSwad generated 320.00 INR in revenue from 2 completed orders, representing a 54.29% decrease from the previous day. Total order volume remained constant at 4, but the cancellation rate rose to 25.0%. Unique customer count dropped to 2 compared to 4 on the previous day."
+  },
+  "comparisons": {
+    "previous_day": {
+      "available": true,
+      "cancellation_rate_change_points": 25.0,
+      "date": "2026-12-01",
+      "metrics": {
+        "average_order_value": "175.00",
+        "cancellation_rate_percent": 0.0,
+        "cancelled_orders": 0,
+        "completed_orders": 4,
+        "currency": "INR",
+        "date": "2026-12-01",
+        "new_customers": 4,
+        "pending_orders": 0,
+        "repeat_customers": 0,
+        "revenue": "700.00",
+        "revenue_minor": 70000,
+        "top_products": [
+          {
+            "product_id": "lunch-thali",
+            "product_name": "Lunch Thali",
+            "quantity": 4,
+            "revenue_minor": 70000
+          }
+        ],
+        "total_orders": 4,
+        "unique_customers": 4
+      },
+      "revenue_change_percent": -54.29
+    },
+    "previous_week": {
+      "available": true,
+      "cancellation_rate_change_points": 25.0,
+      "date": "2026-11-25",
+      "metrics": {
+        "average_order_value": "600.00",
+        "cancellation_rate_percent": 0.0,
+        "cancelled_orders": 0,
+        "completed_orders": 1,
+        "currency": "INR",
+        "date": "2026-11-25",
+        "new_customers": 1,
+        "pending_orders": 0,
+        "repeat_customers": 0,
+        "revenue": "600.00",
+        "revenue_minor": 60000,
+        "top_products": [
+          {
+            "product_id": "misal-pav",
+            "product_name": "Misal Pav",
+            "quantity": 6,
+            "revenue_minor": 60000
+          }
+        ],
+        "total_orders": 1,
+        "unique_customers": 1
+      },
+      "revenue_change_percent": -46.67
+    }
+  },
+  "created_at": "2026-12-03T05:10:52.366209+00:00",
+  "date": "2026-12-02",
+  "fingerprint": "9df928a9701ab5792c9612102f3664ccc985ff094775e2a3a4a1e9254dd1dc07",
+  "history": [
+    {
+      "metrics": {
+        "average_order_value": "175.00",
+        "cancellation_rate_percent": 0.0,
+        "cancelled_orders": 0,
+        "completed_orders": 4,
+        "currency": "INR",
+        "date": "2026-12-01",
+        "new_customers": 4,
+        "pending_orders": 0,
+        "repeat_customers": 0,
+        "revenue": "700.00",
+        "revenue_minor": 70000,
+        "top_products": [
+          {
+            "product_id": "lunch-thali",
+            "product_name": "Lunch Thali",
+            "quantity": 4,
+            "revenue_minor": 70000
+          }
+        ],
+        "total_orders": 4,
+        "unique_customers": 4
+      },
+      "source_id": "daily:2026-12-01"
+    },
+    {
+      "metrics": {
+        "average_order_value": "600.00",
+        "cancellation_rate_percent": 0.0,
+        "cancelled_orders": 0,
+        "completed_orders": 1,
+        "currency": "INR",
+        "date": "2026-11-25",
+        "new_customers": 1,
+        "pending_orders": 0,
+        "repeat_customers": 0,
+        "revenue": "600.00",
+        "revenue_minor": 60000,
+        "top_products": [
+          {
+            "product_id": "misal-pav",
+            "product_name": "Misal Pav",
+            "quantity": 6,
+            "revenue_minor": 60000
+          }
+        ],
+        "total_orders": 1,
+        "unique_customers": 1
+      },
+      "source_id": "daily:2026-11-25"
+    },
+    {
+      "metrics": {
+        "average_order_value": "60.00",
+        "cancellation_rate_percent": 0.0,
+        "cancelled_orders": 0,
+        "completed_orders": 1,
+        "currency": "INR",
+        "date": "2026-11-20",
+        "new_customers": 1,
+        "pending_orders": 0,
+        "repeat_customers": 0,
+        "revenue": "60.00",
+        "revenue_minor": 6000,
+        "top_products": [
+          {
+            "product_id": "vada-pav",
+            "product_name": "Vada Pav",
+            "quantity": 2,
+            "revenue_minor": 6000
+          }
+        ],
+        "total_orders": 1,
+        "unique_customers": 1
+      },
+      "source_id": "daily:2026-11-20"
+    }
+  ],
+  "id": "2026-12-02-9df928a9701ab579",
+  "metrics": {
+    "average_order_value": "160.00",
+    "cancellation_rate_percent": 25.0,
+    "cancelled_orders": 1,
+    "completed_orders": 2,
+    "currency": "INR",
+    "date": "2026-12-02",
+    "new_customers": 1,
+    "pending_orders": 1,
+    "repeat_customers": 1,
+    "revenue": "320.00",
+    "revenue_minor": 32000,
+    "top_products": [
+      {
+        "product_id": "vada-pav",
+        "product_name": "Vada Pav",
+        "quantity": 4,
+        "revenue_minor": 12000
+      },
+      {
+        "product_id": "misal-pav",
+        "product_name": "Misal Pav",
+        "quantity": 2,
+        "revenue_minor": 20000
+      }
+    ],
+    "total_orders": 4,
+    "unique_customers": 2
+  },
+  "needs_alert": true,
+  "timezone": "Asia/Kolkata"
+}

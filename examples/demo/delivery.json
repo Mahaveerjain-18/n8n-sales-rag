@@ -1,0 +1,56 @@
+{
+  "id": "1fa5d6ffd24de878d5ea4e8fbef79227",
+  "report_id": "2026-12-02-f2d349e01842679c",
+  "status": "dry_run",
+  "provider_id": null,
+  "updated_at": "2026-12-03T04:50:35.465446+00:00",
+  "preview": {
+    "message": {
+      "messaging_product": "whatsapp",
+      "template": {
+        "components": [
+          {
+            "parameters": [
+              {
+                "text": "2026-12-02",
+                "type": "text"
+              },
+              {
+                "text": "INR 320.00",
+                "type": "text"
+              },
+              {
+                "text": "2",
+                "type": "text"
+              },
+              {
+                "text": "1",
+                "type": "text"
+              },
+              {
+                "text": "Vada Pav",
+                "type": "text"
+              },
+              {
+                "text": "Revenue fell 54.29% versus 2026-12-01.; Revenue fell 46.67% versus 2026-11-25.; Cancellation rate is 25.00%.; Cancellation rate rose 25.00 percentage points.",
+                "type": "text"
+              },
+              {
+                "text": "Review order volume, product availability and channel activity before choosing a promotion. Review cancellation reasons and fulfilment capacity; the current records do not establish a cause. Check stock for the leading product, Vada Pav.",
+                "type": "text"
+              }
+            ],
+            "type": "body"
+          }
+        ],
+        "language": {
+          "code": "en"
+        },
+        "name": "aaplaswad_daily_report"
+      },
+      "to": "",
+      "type": "template"
+    },
+    "priority": "alert"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "campaign": {
+    "campaign_id": "misal-review-2026-12",
+    "template_name": "approved_misal_offer",
+    "approved": false,
+    "approved_by": null
+  },
+  "customers": [
+    {"customer_id": "C001", "marketing_opt_in": true, "opted_in_at": "2026-12-01T10:00:00+05:30"},
+    {"customer_id": "C002", "marketing_opt_in": false}
+  ]
+}

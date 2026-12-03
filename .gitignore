@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.env
+.DS_Store
+*.mov
+data/
+demo-output/
+build/
+dist/

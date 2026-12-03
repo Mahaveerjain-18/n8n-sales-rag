@@ -1,0 +1,393 @@
+{
+  "name": "AaplaSwad - Google Sheets daily analytics",
+  "nodes": [
+    {
+      "id": "nightly-schedule",
+      "name": "Nightly schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 10 0 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "manual-test",
+      "name": "Manual test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "generate-daily-report",
+      "name": "Generate daily report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://analytics:8000/v1/reports/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {} }}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "important-alerts",
+      "name": "Important alerts",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        900,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "alert-condition",
+              "leftValue": "={{ $json.needs_alert }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "send-owner-alert",
+      "name": "Send owner alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1150,
+        -120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://analytics:8000/v1/deliveries",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {report_id: $json.id, priority: 'alert'} }}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "send-daily-report",
+      "name": "Send daily report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1150,
+        120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://analytics:8000/v1/deliveries",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {report_id: $json.id, priority: 'routine'} }}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "delivery-needs-review",
+      "name": "Delivery needs review",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1400,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "status-unknown",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "unknown",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "status-sending",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "sending",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "stop-for-delivery-review",
+      "name": "Stop for delivery review",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1650,
+        -100
+      ],
+      "parameters": {
+        "errorMessage": "={{ 'Delivery ' + $json.id + ' is ' + $json.status + '. Check provider records before retry; use reconcile-delivery.' }}"
+      }
+    },
+    {
+      "id": "setup-instructions",
+      "name": "Setup instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -380
+      ],
+      "parameters": {
+        "content": "## Before enabling\nChoose ONE workflow: database OR Google Sheets.\nSelect your AaplaSwad API Header Auth credential on every HTTP node (Authorization: Bearer YOUR_TOKEN).\nDocker service URL: http://analytics:8000.\nRuns at 00:10 Asia/Kolkata for the previous day.\nLive WhatsApp is off by default. Check docs/SETUP.md.\nConfigure an n8n Error Workflow for source/API failures.",
+        "height": 290,
+        "width": 500
+      }
+    },
+    {
+      "id": "read-complete-order-sheet",
+      "name": "Read complete order sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Orders",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "prepare-validated-import",
+      "name": "Prepare validated import",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        370,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(item => item.json).filter(row => Object.keys(row).length > 0);\nif (!rows.length) throw new Error('Sheet is empty; confirm source access or explicitly import an empty covered day.');\nreturn [{json: {rows, covered_dates: [$now.minus({days: 1}).toISODate()]}}];"
+      }
+    },
+    {
+      "id": "import-complete-order-batch",
+      "name": "Import complete order batch",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://analytics:8000/v1/orders/import",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Nightly schedule": {
+      "main": [
+        [
+          {
+            "node": "Read complete order sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual test": {
+      "main": [
+        [
+          {
+            "node": "Read complete order sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate daily report": {
+      "main": [
+        [
+          {
+            "node": "Important alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Important alerts": {
+      "main": [
+        [
+          {
+            "node": "Send owner alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send daily report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send owner alert": {
+      "main": [
+        [
+          {
+            "node": "Delivery needs review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send daily report": {
+      "main": [
+        [
+          {
+            "node": "Delivery needs review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delivery needs review": {
+      "main": [
+        [
+          {
+            "node": "Stop for delivery review",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Read complete order sheet": {
+      "main": [
+        [
+          {
+            "node": "Prepare validated import",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare validated import": {
+      "main": [
+        [
+          {
+            "node": "Import complete order batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Import complete order batch": {
+      "main": [
+        [
+          {
+            "node": "Generate daily report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata"
+  },
+  "pinData": {},
+  "tags": []
+}

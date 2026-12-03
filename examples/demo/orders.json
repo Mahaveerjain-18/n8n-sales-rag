@@ -1,0 +1,157 @@
+{
+  "orders": [
+    {
+      "order_id": "demo-2026-12-02-old",
+      "customer_id": "C001",
+      "order_date": "2026-11-20",
+      "status": "completed",
+      "items": [
+        {
+          "item_id": "1",
+          "product_id": "vada-pav",
+          "product_name": "Vada Pav",
+          "quantity": 2,
+          "unit_price": "30.00"
+        }
+      ]
+    },
+    {
+      "order_id": "demo-2026-12-02-week",
+      "customer_id": "C002",
+      "order_date": "2026-11-25",
+      "status": "completed",
+      "items": [
+        {
+          "item_id": "1",
+          "product_id": "misal-pav",
+          "product_name": "Misal Pav",
+          "quantity": 6,
+          "unit_price": "100.00"
+        }
+      ]
+    },
+    {
+      "order_id": "demo-2026-12-02-yesterday-0",
+      "customer_id": "C010",
+      "order_date": "2026-12-01",
+      "status": "completed",
+      "items": [
+        {
+          "item_id": "1",
+          "product_id": "lunch-thali",
+          "product_name": "Lunch Thali",
+          "quantity": 1,
+          "unit_price": "175.00"
+        }
+      ]
+    },
+    {
+      "order_id": "demo-2026-12-02-yesterday-1",
+      "customer_id": "C011",
+      "order_date": "2026-12-01",
+      "status": "completed",
+      "items": [
+        {
+          "item_id": "1",
+          "product_id": "lunch-thali",
+          "product_name": "Lunch Thali",
+          "quantity": 1,
+          "unit_price": "175.00"
+        }
+      ]
+    },
+    {
+      "order_id": "demo-2026-12-02-yesterday-2",
+      "customer_id": "C012",
+      "order_date": "2026-12-01",
+      "status": "completed",
+      "items": [
+        {
+          "item_id": "1",
+          "product_id": "lunch-thali",
+          "product_name": "Lunch Thali",
+          "quantity": 1,
+          "unit_price": "175.00"
+        }
+      ]
+    },
+    {
+      "order_id": "demo-2026-12-02-yesterday-3",
+      "customer_id": "C013",
+      "order_date": "2026-12-01",
+      "status": "completed",
+      "items": [
+        {
+          "item_id": "1",
+          "product_id": "lunch-thali",
+          "product_name": "Lunch Thali",
+          "quantity": 1,
+          "unit_price": "175.00"
+        }
+      ]
+    },
+    {
+      "order_id": "demo-2026-12-02-today-1",
+      "customer_id": "C001",
+      "order_date": "2026-12-02",
+      "status": "completed",
+      "items": [
+        {
+          "item_id": "1",
+          "product_id": "vada-pav",
+          "product_name": "Vada Pav",
+          "quantity": 4,
+          "unit_price": "30.00"
+        }
+      ]
+    },
+    {
+      "order_id": "demo-2026-12-02-today-2",
+      "customer_id": "C099",
+      "order_date": "2026-12-02",
+      "status": "completed",
+      "items": [
+        {
+          "item_id": "1",
+          "product_id": "misal-pav",
+          "product_name": "Misal Pav",
+          "quantity": 2,
+          "unit_price": "100.00"
+        }
+      ]
+    },
+    {
+      "order_id": "demo-2026-12-02-today-3",
+      "customer_id": "C003",
+      "order_date": "2026-12-02",
+      "status": "cancelled",
+      "items": [
+        {
+          "item_id": "1",
+          "product_id": "lunch-thali",
+          "product_name": "Lunch Thali",
+          "quantity": 1,
+          "unit_price": "175.00"
+        }
+      ]
+    },
+    {
+      "order_id": "demo-2026-12-02-today-4",
+      "customer_id": "C004",
+      "order_date": "2026-12-02",
+      "status": "pending",
+      "items": [
+        {
+          "item_id": "1",
+          "product_id": "vada-pav",
+          "product_name": "Vada Pav",
+          "quantity": 1,
+          "unit_price": "30.00"
+        }
+      ]
+    }
+  ],
+  "covered_dates": [
+    "2026-12-02"
+  ]
+}

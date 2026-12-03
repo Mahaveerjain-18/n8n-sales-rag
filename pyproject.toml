@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aaplaswad-analytics"
+version = "1.0.0"
+description = "Daily sales analytics and grounded AI reports orchestrated with n8n"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+aaplaswad = "aaplaswad.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["aaplaswad*"]

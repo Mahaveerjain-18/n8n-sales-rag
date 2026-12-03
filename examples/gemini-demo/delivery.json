@@ -1,0 +1,56 @@
+{
+  "id": "75101be22f420f3714313ae544402ec5",
+  "report_id": "2026-12-02-9df928a9701ab579",
+  "status": "dry_run",
+  "provider_id": null,
+  "updated_at": "2026-12-03T05:10:54.020172+00:00",
+  "preview": {
+    "message": {
+      "messaging_product": "whatsapp",
+      "template": {
+        "components": [
+          {
+            "parameters": [
+              {
+                "text": "2026-12-02",
+                "type": "text"
+              },
+              {
+                "text": "INR 320.00",
+                "type": "text"
+              },
+              {
+                "text": "2",
+                "type": "text"
+              },
+              {
+                "text": "1",
+                "type": "text"
+              },
+              {
+                "text": "Vada Pav",
+                "type": "text"
+              },
+              {
+                "text": "Revenue fell 54.29% versus 2026-12-01.; Revenue fell 46.67% versus 2026-11-25.; Cancellation rate is 25.00%.; Cancellation rate rose 25.00 percentage points.",
+                "type": "text"
+              },
+              {
+                "text": "Investigate the cause of the 25% cancellation rate for 2026-12-02. Consider an owner-approved promotional offer for repeat customers to encourage higher order completion rates.",
+                "type": "text"
+              }
+            ],
+            "type": "body"
+          }
+        ],
+        "language": {
+          "code": "en"
+        },
+        "name": "aaplaswad_daily_report"
+      },
+      "to": "",
+      "type": "template"
+    },
+    "priority": "alert"
+  }
+}

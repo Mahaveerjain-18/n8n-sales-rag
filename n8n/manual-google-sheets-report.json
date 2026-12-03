@@ -1,0 +1,163 @@
+{
+  "name": "AaplaSwad - Execute to Google Sheets",
+  "nodes": [
+    {
+      "id": "manual-test",
+      "name": "Manual test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "seed-dummy-orders",
+      "name": "Seed dummy orders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        330,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://analytics:8000/v1/demo/seed",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {} }}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "generate-daily-report",
+      "name": "Generate daily report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://analytics:8000/v1/reports/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {date: $json.report_date, export_html: true} }}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "setup-instructions",
+      "name": "Setup instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -380
+      ],
+      "parameters": {
+        "content": "## Run the report\nClick **Execute** to save the formatted review and append a new row to **Daily Reports** in Google Sheets. The **Gemini review** column opens that run’s HTML file on the Mac running n8n.\nFor a new installation, configure **REPORT_EXPORT_DIR**, **REPORT_REVIEW_PORT**, and the destination spreadsheet.",
+        "height": 290,
+        "width": 500
+      }
+    },
+    {
+      "id": "format-sheet-row",
+      "name": "Format sheet row",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        890,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const report = $input.first().json;\nconst metrics = report.metrics;\nconst reviewUrl = report.html_export?.url;\nif (!reviewUrl) throw new Error('Enable the local HTML review links before writing the Google Sheet report.');\nconst row = {\n  \"Report date\": report.date,\n  \"Revenue\": Number(metrics.revenue),\n  \"Currency\": metrics.currency,\n  \"Orders\": metrics.total_orders,\n  \"Summary\": report.analysis.summary,\n  \"Suggested actions\": report.analysis.actions.join('\\n'),\n  \"Alerts\": report.alerts.map(alert => alert.message).join('\\n'),\n  \"Completed\": metrics.completed_orders,\n  \"Cancelled\": metrics.cancelled_orders,\n  \"Cancellation rate (%)\": metrics.cancellation_rate_percent,\n  \"Vs previous day (%)\": report.comparisons.previous_day.revenue_change_percent ?? '',\n  \"Vs last week (%)\": report.comparisons.previous_week.revenue_change_percent ?? '',\n  \"Top products\": metrics.top_products.map(product => `${product.product_name} (${product.quantity})`).join('\\n'),\n  \"New customers\": metrics.new_customers,\n  \"Repeat customers\": metrics.repeat_customers,\n  \"Analysis source\": report.analysis.mode,\n  \"Report ID\": report.id,\n  \"Gemini review\": reviewUrl,\n};\nconst border = {style: 'SOLID', colorStyle: {rgbColor: {red: 0.81, green: 0.85, blue: 0.824}}};\nconst userEnteredFormat = {\n  verticalAlignment: 'TOP',\n  borders: {top: border, bottom: border, left: border, right: border},\n};\nconst cells = Object.entries(row).map(([header, value]) => {\n  if (header === 'Gemini review') {\n    return {userEnteredFormat, userEnteredValue: {stringValue: 'Open review'},\n            textFormatRuns: [{startIndex: 0, format: {link: {uri: value}}}]};\n  }\n  const userEnteredValue = typeof value === 'number' ? {numberValue: value} : {stringValue: value};\n  return {userEnteredFormat, userEnteredValue};\n});\nreturn [{json: {row, request: {requests: [{appendCells: {\n  sheetId: 0, rows: [{values: cells}], fields: 'userEnteredValue,textFormatRuns,userEnteredFormat.borders,userEnteredFormat.verticalAlignment',\n}}]}}}];"
+      }
+    },
+    {
+      "id": "write-google-sheet",
+      "name": "Write Google Sheet",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1130,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://sheets.googleapis.com/v4/spreadsheets/REPLACE_WITH_REPORT_SHEET_ID:batchUpdate",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.request }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual test": {
+      "main": [
+        [
+          {
+            "node": "Seed dummy orders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed dummy orders": {
+      "main": [
+        [
+          {
+            "node": "Generate daily report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate daily report": {
+      "main": [
+        [
+          {
+            "node": "Format sheet row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format sheet row": {
+      "main": [
+        [
+          {
+            "node": "Write Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata"
+  },
+  "pinData": {},
+  "tags": []
+}
